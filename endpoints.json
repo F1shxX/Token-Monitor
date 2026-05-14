@@ -1,0 +1,35 @@
+{
+  "endpoints": [
+    {
+      "name": "OpenAI Usage 示例",
+      "url": "https://api.openai.com/v1/organization/usage/completions",
+      "method": "GET",
+      "headers": {
+        "Authorization": "Bearer %OPENAI_ADMIN_KEY%"
+      },
+      "query": {
+        "start_time": "1714521600",
+        "bucket_width": "1d"
+      },
+      "refresh_seconds": 300,
+      "metrics": {
+        "返回桶数量": "data|count"
+      }
+    },
+    {
+      "name": "通用 JSON 示例",
+      "url": "https://example.com/usage",
+      "method": "GET",
+      "headers": {
+        "Authorization": "Bearer %MY_API_KEY%"
+      },
+      "refresh_seconds": 60,
+      "metrics": {
+        "输入 tokens": "usage.input_tokens",
+        "输出 tokens": "usage.output_tokens",
+        "总 tokens": "usage.total_tokens",
+        "费用 USD": "billing.total_usd"
+      }
+    }
+  ]
+}
